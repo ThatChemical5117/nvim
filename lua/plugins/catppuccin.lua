@@ -9,7 +9,7 @@ return {
 				light = "macchiato",
 				dark = "mocha"
 			},
-			term_color = false,
+			term_color = true,
 			transparent_background = true,
 			integrations = {
 				cmp = true,
@@ -19,10 +19,11 @@ return {
 				mason = true,
 				neogit = true,
 				telescope = {
-					enabled = true,
-					transparent_background = true
+					enabled = false,
 				}
 			}
 		}
 	}
 }
+
+

@@ -17,3 +17,6 @@ require("config.tabs")
 
 require("config.lsp")
 
+
+-- Salar c++ tools
+require("tools").setup()

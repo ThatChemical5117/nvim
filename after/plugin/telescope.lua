@@ -1,9 +1,17 @@
+require('telescope').setup({
+	defaults = {
+		windblend = 100
+	}
+})
+
+
 local builtin = require('telescope.builtin')
 
-vim.keymap.set('n', '<leader><leader>ff', builtin.find_files, { desc = 'Telescope find files' })
-vim.keymap.set('n', '<leader><leader>fg', builtin.live_grep, { desc = 'Telescope live grep' })
-vim.keymap.set('n', '<leader><leader>fb', builtin.buffers, { desc = 'Telescope buffers' })
-
+vim.keymap.set('n', '<leader>sf', builtin.find_files, { desc = 'Telescope find files' })
+vim.keymap.set('n', '<leader>sg', builtin.live_grep, { desc = 'Telescope live grep' })
+vim.keymap.set('n', '<leader>sb', builtin.buffers, { desc = 'Telescope buffers' })
+vim.keymap.set('n', '<leader>sk', builtin.keymaps, { desc = 'Telescope Keymaps' })
+vim.keymap.set('n', '<leader>sc', builtin.keymaps, { desc = 'Telescope Commands' })
 -- keeps track of current `tabline` and `statusline`, so we can restore it after closing telescope
 local temp_showtabline
 local temp_laststatus
@@ -26,5 +34,4 @@ vim.cmd([[
     autocmd User TelescopeFindPre lua global_telescope_find_pre()
     autocmd FileType TelescopePrompt autocmd BufLeave <buffer> lua global_telescope_leave_prompt()
   augroup END
-]])
-
+]] )
