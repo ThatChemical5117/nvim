@@ -5,12 +5,12 @@ require('luasnip.loaders.from_vscode').lazy_load()
 
 cmp.setup({
 	sources = {
-		{ name = "luasnip" },
-		{ name = "nvim_lsp" },
-		{ name = "buffer" },
-		{ name = "path" },
-		{ name = "vimtex" },
-		{ name = "nvim_lsp_signature_help" }
+		{ name = "luasnip", keyword_length = 3},
+		{ name = "nvim_lsp", keyword_length = 3},
+		{ name = "buffer", keyword_length = 3},
+		{ name = "path", keyword_length = 3 },
+		{ name = "vimtex", keyword_length = 3 },
+		{ name = "nvim_lsp_signature_help", keyword_length = 3 }
 	},
 	mapping = cmp.mapping.preset.insert({
 		['<C-k>'] = cmp.mapping.scroll_docs(-4),
@@ -19,13 +19,9 @@ cmp.setup({
 		['<C-e>'] = cmp.mapping.abort(),
 
 		-- Only select when user wants to 
-		['<CR>'] = cmp.mapping.confirm({
-			behavior = cmp.ConfirmBehavior.Replace,
-			select = false,
-		}),
+		['<CR>'] = cmp.mapping.confirm({behavior = cmp.ConfirmBehavior.Replace, select = false}),
 		-- Super tab mappings
 		['<Tab>'] = cmp.mapping(function(fallback)
-			vim.notify("Message printed!", vim.log.levels.INFO)
 			if cmp.visible() then
 				cmp.select_next_item()
 			elseif luasnip.locally_jumpable(1) then
@@ -35,7 +31,6 @@ cmp.setup({
 			end
 		end, { "i", "s" }),
 		['<S-Tab>'] = cmp.mapping(function(fallback)
-			vim.notify("Message printed!", vim.log.levels.INFO)
 			if cmp.visible() then
 				cmp.select_prev_item()
 			elseif luasnip.locally_jumpable(-1) then

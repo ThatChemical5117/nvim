@@ -184,15 +184,51 @@ end
 
 ---@diagnostic disable-next-line: duplicate-set-field
 function Statusline.short()
-  return "%f"
+  return table.concat {
+	"%#LineNr#",
+	update_mode_colors(),
+	mode(),
+	"%#LineNr#",
+	"%#CursorColumn#",
+	" %f",
+	"%=",
+	lineinfo(),
+}
 end
 
--- creates the auto command for creatig the status bar
+---@diagnostic disable-next-line: duplicate-set-field
+function Statusline.nvimtree_short()
+  return table.concat {
+	"%#LineNr#",
+	update_mode_colors(),
+	mode(),
+	"%#LineNr#",
+	"%#CursorColumn#",
+	" NvimTree",
+	"%m",
+	"%=",
+	lineinfo(),
+}
+end
+
+---@diagnostic disable-next-line: duplicate-set-field
+function Statusline.nvimtree_shortInactive()
+	return table.concat{
+		"%#LineNr#",
+		" NvimTree",
+		"%m",
+		"%=",
+		" %y",
+	}
+end
+
+-- creates the auto command for creating the status bar
 vim.api.nvim_exec([[
   augroup Statusline
   au!
   au WinEnter,BufEnter * setlocal statusline=%!v:lua.Statusline.active()
   au WinLeave,BufLeave * setlocal statusline=%!v:lua.Statusline.inactive()
-  au WinEnter,BufEnter,FileType NvimTree setlocal statusline=%!v:lua.Statusline.short()
+  au WinEnter,BufEnter,FileType NvimTree_* setlocal statusline=%!v:lua.Statusline.nvimtree_short()
+  au WinLeave,BufLeave,FileType NvimTree_* setlocal statusline=%!v:lua.Statusline.nvimtree_shortInactive()
   augroup END
 ]], false)

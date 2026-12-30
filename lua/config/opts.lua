@@ -29,7 +29,7 @@ vim.opt.ignorecase = true
 vim.opt.smartindent = true
 vim.opt.splitbelow = true
 vim.opt.inccommand = 'nosplit'
-vim.opt.conceallevel = 2
+vim.opt.conceallevel = 0
 vim.opt.pumheight = 10
 
 -- GUI options
@@ -49,13 +49,13 @@ vim.opt.iskeyword:append("-")
 vim.opt.path:append("**")
 vim.opt.modifiable = true
 
--- Folding
-vim.opt.foldmethod = "expr"
-vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
+-- Folding (Disable)
+vim.opt.foldenable = false
 vim.opt.foldlevel = 99
 
 vim.opt.splitright = true
 
 
+vim.g.vim_markdown_folding_disabled = true
 vim.lsp.enable("jdtls")
 

@@ -4,7 +4,7 @@ require("mason-nvim-dap").setup({
 })
 
 require("mason-lspconfig").setup({
-	ensure_installed = {"lua_ls", "clangd", "jdtls"},
+	ensure_installed = {"lua_ls", "clangd", "jdtls", "markdown_oxide"},
 	automatic_enable = { exclude = { "jdtls" } }
 })
 
@@ -35,7 +35,6 @@ dap.configurations.cpp = {
 		stopAtBeginningOfMainSubprogram = true,
 	}
 }
-
 
 vim.keymap.set("n", "<leader>dc", dap.continue,          { desc = "Continue" })
 vim.keymap.set("n", "<leader>db", dap.toggle_breakpoint, { desc = "Breakpoint" })

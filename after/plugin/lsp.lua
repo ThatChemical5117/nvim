@@ -34,7 +34,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		opts.desc = "Open Diagnostic"
 		keymap.set("n", "<leader>vd", function() vim.diagnostic.open_float() end, opts)
 
-
 		-- Hover
 		opts.desc = "Hover"
 		keymap.set("n", "K", function() vim.lsp.buf.hover() end, opts)

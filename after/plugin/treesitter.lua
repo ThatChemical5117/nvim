@@ -1,5 +1,5 @@
 require("nvim-treesitter").setup({
-	ensure_installed = { "c", "lua", "vim", "vimdoc", "cpp", "diff", "bash", "java" },
+	ensure_installed = { "c", "lua", "vim", "vimdoc", "cpp", "diff", "bash", "java", "markdown_inline"},
 	sync_install = true,
 
 	highlight = {

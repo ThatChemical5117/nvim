@@ -1,8 +1,9 @@
 local M = {}
 
 function M.setup()
-	local group = vim.api.nvim_create_augroup("SalarIncludeFormatter", { clear = true })
+	--local group = vim.api.nvim_create_augroup("SalarIncludeFormatter", { clear = true })
 
+	--[[
 	-- C/C++ include formatter
 	vim.api.nvim_create_autocmd("BufWritePre", {
 		group = group,
@@ -13,10 +14,11 @@ function M.setup()
 			require("tools.include_formatter").format(args.buf)
 		end,
 	})
+	]]--
 
 	-- :Skel command
 	vim.api.nvim_create_user_command("Skel", function()
-		require(".ools.skeleton").insert()
+		require("tools.skeleton").insert()
 	end, {})
 
 	require("tools.cpp_extract").setup()

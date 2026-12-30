@@ -21,6 +21,13 @@ return {
 				telescope = {
 					enabled = false,
 				}
+			},
+			highlight_overrides = {
+				mocha = function(colors)
+					return {
+						["@type.definition"] = { fg = colors.maroon },
+					}
+				end
 			}
 		}
 	}

@@ -27,5 +27,6 @@ This configuration primarily features plugins to help with navigation and LSP co
 - jdtls.nvim: For better java LSP options
 
 ### Config
+```
 
 Auto command, Keymaps, options, status bar, tabs, and terminal are all configured naively in Lua 
